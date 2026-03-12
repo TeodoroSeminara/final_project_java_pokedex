@@ -1,0 +1,103 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.w3.org/1999/xhtml">
+<head>
+    <th:block th:replace="~{fragments/head_link :: headTags}"></th:block>
+    <title>Pokémon: [[${pokemon.name}]]</title>
+</head>
+<body>
+<header>
+    <th:block th:replace="~{fragments/navbar :: navbar(false)}"></th:block>
+</header>
+<main class="d-flex">
+    <th:block th:insert="~{fragments/sidebar :: sidebar(false)}"></th:block>
+
+    <div class="col-9 col-md-9 col-lg-10 p-4">
+        <div class="card" th:object="${pokemon}">
+            <div class="row g-0 align-items-center">
+                <div class="col-md-5 d-flex flex-column align-items-center justify-content-center p-4">
+                    <img th:src="*{spriteImg}" alt="*{name}" class="mb-3">
+                </div>
+
+                <div class="col-md-7">
+                    <div class="card-body pokemon-card-body d-flex flex-column h-100">
+                        <h1 class="pokemon-detail-title mb-3">
+                            <span th:text="*{name}"></span>
+                        </h1>
+
+                        <h2 class="pokemon-detail-subtitle mb-3">Pokédex data</h2>
+
+                        <div class="fw-semibold">
+                            <div class="row mb-2">
+                                <div class="col-4 col-sm-3">National Nº</div>
+                                <div class="col-8 col-sm-9 fw-normal" th:text="*{nationalN}"></div>
+                            </div>
+
+                            <div class="row mb-2">
+                                <div class="col-4 col-sm-3 fw-semibold">Tipo</div>
+                                <div class="col-8 col-sm-9 fw-normal">
+                            <span th:each="type : *{types}"
+                                  class="badge pokemon-type-badge me-1"
+                                  th:text="${type.type}"
+                            th:classappend="' type-' + ${type.type}">
+                            </span>
+                                </div>
+                            </div>
+
+                            <div class="row mb-2">
+                                <div class="col-4 col-sm-3 fw-semibold">Specie</div>
+                                <div class="col-8 col-sm-9 fw-normal" th:text="*{species}"></div>
+                            </div>
+
+                            <div class="row mb-2">
+                                <div class="col-4 col-sm-3 fw-semibold">Altezza</div>
+                                <div class="col-8 col-sm-9 fw-normal" th:text="|*{height} m|"></div>
+                            </div>
+
+                            <div class="row mb-2">
+                                <div class="col-4 col-sm-3 fw-semibold">Peso</div>
+                                <div class="col-8 col-sm-9 fw-normal" th:text="|*{weight} kg|"></div>
+                            </div>
+
+                            <div>
+                                <a th:href="@{/}">Torna indietro</a>
+                            </div>
+                        </div>
+
+                        <div sec:authorize="hasAuthority('ADMIN')" class="d-flex justify-content-end gap-2 mt-3 mt-auto pe-3">
+                            <a th:href="@{/edit/{id}(id=*{id})}" class="btn btn-outline-success btn"><i class="fa-solid fa-file-pen"></i></a>
+                            <button type="button" class="btn btn-outline-danger btn " data-bs-toggle="modal" th:data-bs-target="|#delete-modal-${pokemon.id}|">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+
+                        </div>
+                        <div class="modal fade" th:id="|delete-modal-${pokemon.id}|" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                            <div class="modal-dialog">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h1 class="modal-title fs-5" id="exampleModalLabel">Cancella [[*{name}]]</h1>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                    </div>
+                                    <div class="modal-body">
+                                        <p>Vuoi davvero cancellare [[*{name}]] ?</p>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Chiudi</button>
+                                        <form th:action="@{/delete/{id}(id=*{id})}" method="post" class="d-inline">
+                                            <button type="submit" class="btn btn-danger btn-sm">
+                                                Elimina
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+</body>
+</html>

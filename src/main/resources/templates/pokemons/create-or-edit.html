@@ -1,0 +1,132 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:replace="~{fragments/head_link :: headTags}"></th:block>
+    <title th:unless="${edit}">Crea nuovo Pokémon</title>
+    <title th:if="${edit}">Modifica [[${pokemon.name}]]</title>
+</head>
+<body>
+<header>
+    <th:block th:replace="~{fragments/navbar :: navbar(false)}"></th:block>
+</header>
+
+<main class="d-flex">
+    <th:block th:replace="~{fragments/sidebar :: sidebar(false)}"></th:block>
+    <div class="card pokemon-form-card ms-4 mt-3">
+        <div class="card-header">
+            <h5 class="mb-0">Gestione Pokémon</h5>
+        </div>
+        <div class="card-body">
+            <form th:action="${edit} ? @{/edit/{id}(id =${pokemon.id})} : @{/create}" th:object="${pokemon}"
+                  method="post">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label for="name" class="form-label">Nome</label>
+                        <input type="text" class="form-control" id="name" th:field="*{name}" th:errorClass="is-invalid">
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('name')}">
+                            <ul>
+                                <li th:each="error : ${#fields.errors('name')}" th:text="${error}"/>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="nationalN" class="form-label">Numero nazionale</label>
+                        <input type="number" class="form-control" id="nationalN" min="1" th:field="*{nationalN}"
+                               th:errorClass="is-invalid">
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('nationalN')}">
+                            <ul>
+                                <li th:each="error : ${#fields.errors('nationalN')}" th:text="${error}"/>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-3 mt-3">
+                    <div class="col-md-6">
+                        <label for="spriteImg" class="form-label">URL immagine</label>
+                        <input type="text" class="form-control" id="spriteImg" th:field="*{spriteImg}"
+                               th:errorClass="is-invalid" placeholder="https://...png">
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('spriteImg')}">
+                            <ul>
+                                <li th:each="error : ${#fields.errors('spriteImg')}" th:text="${error}"/>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="spriteGif" class="form-label">URL gif</label>
+                        <input type="text" class="form-control" id="spriteGif" th:field="*{spriteGif}"
+                               th:errorClass="is-invalid" placeholder="https://...gif">
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('spriteGif')}">
+                            <ul>
+                                <li th:each="error : ${#fields.errors('spriteGif')}" th:text="${error}"/>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-3 mt-3">
+                    <div class="col-md-6">
+                        <label for="height" class="form-label">Altezza (m)</label>
+                        <input type="number" step="0.01" min="0" class="form-control" id="height" th:field="*{height}"
+                               th:errorClass="is-invalid" placeholder="1.00">
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('height')}">
+                            <ul>
+                                <li th:each="error : ${#fields.errors('height')}" th:text="${error}"/>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="weight" class="form-label">Peso (kg)</label>
+                        <input type="number" step="0.1" min="0" class="form-control" id="weight" th:field="*{weight}"
+                               th:errorClass="is-invalid" placeholder="30.00">
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('weight')}">
+                            <ul>
+                                <li th:each="error : ${#fields.errors('weight')}" th:text="${error}"/>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="mt-3">
+                    <label for="species" class="form-label">Specie</label>
+                    <input type="text" class="form-control" id="species" th:field="*{species}"
+                           th:errorClass="is-invalid" placeholder="Specie">
+                    <div class="invalid-feedback" th:if="${#fields.hasErrors('species')}">
+                        <ul>
+                            <li th:each="error : ${#fields.errors('species')}" th:text="${error}"/>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <span class="form-label d-block mb-2">Tipi</span>
+
+                    <div class="row g-2">
+                        <div class="col-4 col-md-4 col-lg-2 mt-1 ms-2" th:each="type : ${types}">
+                            <div class="form-check pokemon-type-check">
+                                <input class="form-check-input"
+                                       type="checkbox"
+                                       th:id="|type-${type.id}|"
+                                       th:field="*{types}"
+                                       th:value="${type.id}">
+                                <label class="form-check-label"
+                                       th:for="|type-${type.id}|"
+                                       th:text="${type.type}"></label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4 d-flex text-end flex-wrap gap-2">
+                    <input th:if="${edit}" type="submit" class="btn btn-primary" value="Salva modifiche">
+                    <input th:unless="${edit}" type="submit" class="btn btn-primary " value="Crea">
+                    <input type="reset" class="btn btn-warning " value="Resetta">
+                    <a th:href="@{/}" class="btn btn-secondary ">Torna al Pokédex</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,177 @@
+/*Body*/
+body{
+    background-color: #F8F9FA;
+}
+
+/* Navbar*/
+.navbar{
+    background-color:#0b1f4b;
+}
+
+.navbar img{
+    width: 50px;
+    height:50px;
+}
+/*Sidebar*/
+.sidebar {
+    min-height: 100vh;
+    background-color: #f9fafb;
+    border-right: 1px solid #e5e7eb;
+}
+
+.sidebar .nav-link {
+    color: #4b5563;
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+.sidebar .nav-link.active,
+.sidebar .nav-link:hover {
+    background-color: #e5f0ff;
+    color: #1d4ed8;
+}
+
+.sidebar .nav-link.active {
+    border-left: 4px solid #ef4444;
+}
+
+/* Card  */
+.type-card,
+.pokemon-form-card {
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06);
+}
+
+.type-card .card-header,
+.pokemon-form-card .card-header {
+    background-color: #f9fafb;
+    border-bottom: 1px solid #e5e7eb;
+    border-radius: 12px 12px 0 0;
+}
+
+/* Tabella tipi */
+.type-table thead th {
+    background-color: #f9fafb;
+    border-bottom: 1px solid #e5e7eb;
+    font-weight: 600;
+    color: #4b5563;
+}
+
+/* Sprite */
+.sprite-cell img {
+    height: 50px;
+    width: 50px;
+    object-fit: contain;
+    /*    image-rendering: pixelated;*/
+}
+.col-img { width: 80px; }
+
+/* Titoli dettaglio */
+.pokemon-detail-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.pokemon-detail-subtitle {
+    font-size: 1.2rem;
+    font-weight: 600;
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 0.25rem;
+    margin-bottom: 1rem;
+}
+
+.pokemon-card-body  {
+    padding: 10px 0;
+}
+
+/* Form */
+.pokemon-form-card .form-label {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #4b5563;
+}
+
+.pokemon-form-card .form-control {
+    border-radius: 10px;
+    border-color: #d1d5db;
+}
+
+.pokemon-form-card .form-control:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 0.15rem rgba(37, 99, 235, 0.15);
+}
+.type-form{
+    max-width: 500px;
+}
+/* Checkbox tipi */
+.pokemon-type-check {
+    border-radius: 8px;
+    transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.pokemon-type-check:hover {
+    background-color: #f3f4ff;
+}
+
+.pokemon-type-check .form-check-input,
+.pokemon-type-check .form-check-label {
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: #374151;
+}
+
+/* Bottoni generici */
+.pokemon-form-card .btn {
+    border-radius: 30px;
+    padding-inline: 1rem;
+    font-size: 0.9rem;
+}
+
+.btn-icon {
+    width: 30px;
+    height: 30px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+a:-webkit-any-link {
+    text-decoration: none;
+    /* color: inherit; */
+}
+
+
+/* Badge tipi */
+.pokemon-type-badge {
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.25rem 0.6rem;
+    border-radius: 30px;
+    color: #fff;
+    background-color: #000;
+}
+
+/* Colori tipi */
+.pokemon-type-badge.type-Fuoco   { background-color: #f97316; }
+.pokemon-type-badge.type-Acqua   { background-color: #0ea5e9; }
+.pokemon-type-badge.type-Erba    { background-color: #22c55e; }
+.pokemon-type-badge.type-Elettro { background-color: #eab308; }
+.pokemon-type-badge.type-Normale { background-color: #aa9; }
+.pokemon-type-badge.type-Ghiaccio{ background-color: #38bdf8; }
+.pokemon-type-badge.type-Psico   { background-color: #ec4899; }
+.pokemon-type-badge.type-Lotta   { background-color: #b91c1c; }
+.pokemon-type-badge.type-Roccia  { background-color: #a16207; }
+.pokemon-type-badge.type-Terra   { background-color: #92400e; }
+.pokemon-type-badge.type-Spettro { background-color: #6d28d9; }
+.pokemon-type-badge.type-Veleno  { background-color: #a855f7; }
+.pokemon-type-badge.type-Volante { background-color: #3b82f6; }
+.pokemon-type-badge.type-Acciaio { background-color: #6b7280; }
+.pokemon-type-badge.type-Drago   { background-color: #7c3aed; }
+.pokemon-type-badge.type-Folletto{ background-color: #f472b6; }
+.pokemon-type-badge.type-Coleottero{ background-color: #84cc16; }
+.pokemon-type-badge.type-Buio    { background-color: #775445; }
+
+/*Error page*/
+.img-error {
+    max-height: 800px;
+}

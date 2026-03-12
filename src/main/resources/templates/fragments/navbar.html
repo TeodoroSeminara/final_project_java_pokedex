@@ -1,0 +1,32 @@
+<nav th:fragment="navbar(hasSearch)" class="navbar navbar-dark navbar-expand-lg px-3"
+     xmlns:sec="http://www.w3.org/1999/xhtml">
+    <div class="container-fluid d-flex justify-content-between align-items-center">
+        <div>
+            <img th:src="@{/images/logo.png}" alt="logo">
+            <a th:href="@{/}" class="navbar-brand">Pokédex</a>
+        </div>
+
+        <div class="d-flex align-items-center gap-3">
+
+            <form th:if="${hasSearch}" th:action="@{/search}" class="d-flex m-0" role="search">
+                <input name="search" class="form-control form-control-sm me-2" type="search"
+                       placeholder="Cerca pokemon..." aria-label="Search"/>
+                <button class="btn btn-danger btn-sm" type="submit">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </form>
+
+            <div class="d-flex flex-column align-items-end ms-2">
+                <span class="small text-light">
+                    <span class="fw-bold">Utente:</span>
+                    <span  sec:authentication="name"></span>
+                </span>
+                <span class="small text-light">
+                    <span class="fw-bold ">Ruolo:</span>
+                    <span class="secondary-emphasis" sec:authentication="principal.authorities[0]"></span>
+                </span>
+                <a href="/logout" class="small text-decoration-none text-danger fw-bold">Logout</a>
+            </div>
+        </div>
+    </div>
+</nav>

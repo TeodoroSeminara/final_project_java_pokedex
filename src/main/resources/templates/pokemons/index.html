@@ -1,0 +1,97 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.w3.org/1999/xhtml">
+<head>
+    <th:block th:replace="~{fragments/head_link :: headTags}"></th:block>
+    <title>Lista Pokémon</title>
+</head>
+<body>
+<header>
+    <th:block th:replace="~{fragments/navbar :: navbar(hasSearch)}"></th:block>
+</header>
+<main class="d-flex">
+    <th:block th:insert="~{fragments/sidebar :: sidebar('pokemon')}"></th:block>
+    <div class="col-9 col-md-9 col-lg-10 p-4">
+
+
+        <div class="justify-content-between align-items-center mb-4">
+
+            <div>
+                <h4 class="mb-1">Gestione Pokédex</h4>
+            </div>
+            <div sec:authorize="hasAuthority('ADMIN')" class="d-flex gap-2">
+                <a  th:href="@{/create}" class="btn btn-danger btn-sm"><i class="fa-solid fa-plus"></i> Nuovo Pokémon</a>
+                <a  th:href="@{/type/create}" class="btn btn-outline-primary btn-sm"><i class="fa-solid fa-plus"></i> Nuovo Tipo</a>
+            </div>
+        </div>
+
+        <div class="card pokedex-card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span class="fw-semibold">Lista Pokémon</span>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0 align-middle  ">
+                    <thead>
+                    <tr>
+                        <th >№</th>
+                        <th class="col-img"></th>
+                        <th>Nome</th>
+                        <th>Specie</th>
+                        <th>Tipi</th>
+                        <th ></th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="pokemon : ${pokemons}" th:object="${pokemon}">
+                        <td th:text="*{nationalN}"></td>
+                        <td class="sprite-cell">
+                            <img th:src="*{spriteGif}" alt="*{name}">
+                        </td>
+                        <td th:text="*{name}"></td>
+                        <td th:text="*{species}"></td>
+                        <td>
+                            <span th:each="type : *{types}" class="pokemon-type-badge me-1 " th:classappend="' type-' + ${type.type}">[[${type.type}]]</span>
+                        </td>
+                        <td>
+                            <div class="d-flex flex-wrap gap-2">
+                                <a th:href="@{/pokemon/{id}(id=*{id})}" class="btn btn-outline-primary btn-sm btn-icon"><i class="fa-solid fa-info"></i></a>
+                                <a sec:authorize="hasAuthority('ADMIN')" th:href="@{/edit/{id}(id=*{id})}" class="btn btn-outline-success btn-sm btn-icon"><i class="fa-solid fa-file-pen"></i></a>
+                                <button sec:authorize="hasAuthority('ADMIN')" type="button" class="btn btn-outline-danger btn-sm btn-icon" data-bs-toggle="modal" th:data-bs-target="|#delete-modal-${pokemon.id}|">
+                                    <i class="fa-solid fa-trash-can"></i>
+                                </button>
+
+                            </div>
+                            <div class="modal fade" th:id="|delete-modal-${pokemon.id}|" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h1 class="modal-title fs-5" id="exampleModalLabel">Cancella [[*{name}]]</h1>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                        </div>
+                                        <div class="modal-body">
+                                            <p>Vuoi davvero cancellare [[*{name}]] ?</p>
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Chiudi</button>
+                                            <form th:action="@{/delete/{id}(id=*{id})}" method="post" class="d-inline">
+                                                <button type="submit" class="btn btn-danger btn-sm">
+                                                    Elimina
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</main>
+
+</body>
+
+</html>

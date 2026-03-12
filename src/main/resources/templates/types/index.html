@@ -1,0 +1,80 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.w3.org/1999/xhtml">
+<head>
+    <th:block th:replace="~{fragments/head_link :: headTags}"></th:block>
+    <title>Lista tipi</title>
+</head>
+<body>
+<header>
+    <th:block th:replace="~{fragments/navbar :: navbar(false)}"></th:block>
+</header>
+<main class="d-flex">
+    <th:block th:insert="~{fragments/sidebar :: sidebar('type')}"></th:block>
+    <div class="col-9 col-md-9 col-lg-10 p-4">
+
+        <div class="justify-content-between align-items-center mb-4">
+
+            <div>
+                <h4 class="mb-1">Gestione Tipi</h4>
+            </div>
+            <div sec:authorize="hasAuthority('ADMIN')" class="d-flex gap-2">
+                <a th:href="@{/create}" class="btn btn-danger btn-sm"><i class="fa-solid fa-plus"></i> Nuovo Pokémon</a>
+                <a th:href="@{/type/create}" class="btn btn-outline-primary btn-sm"><i class="fa-solid fa-plus"></i> Nuovo Tipo</a>
+            </div>
+        </div>
+
+        <div class="card type-card w-50 mx-auto">
+            <div class="card-header">
+                <span class="fw-semibold">Lista Tipi</span>
+            </div>
+            <div class="card-body p-0">
+                <table class="table table-hover mb-0 align-middle type-table">
+                    <tbody>
+                    <tr th:each="type : ${types}" th:object="${type}">
+                        <td th:text="*{type}" ></td>
+                        <td sec:authorize="hasAuthority('ADMIN')" class="text-end">
+                                <a th:href="@{/type/edit/{id}(id=*{id})}" class="btn btn-outline-success btn-sm"><i
+                                        class="fa-solid fa-file-pen"></i></a>
+                                <button type="button" class="btn btn-outline-danger btn-sm" data-bs-toggle="modal"
+                                        th:data-bs-target="|#delete-modal-${type.id}|">
+                                    <i class="fa-solid fa-trash-can"></i>
+                                </button>
+                            <div class="modal fade text-start" th:id="|delete-modal-${type.id}|" tabindex="-1"
+                                 aria-labelledby="exampleModalLabel" aria-hidden="true">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h1 class="modal-title fs-5" id="exampleModalLabel">Cancella Tipo
+                                                [[*{type}]]</h1>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                    aria-label="Close"></button>
+                                        </div>
+                                        <div class="modal-body">
+                                            <p>Vuoi davvero cancellare il tipo [[*{type}]] ?</p>
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-secondary btn-sm"
+                                                    data-bs-dismiss="modal">Chiudi
+                                            </button>
+                                            <form th:action="@{/type/delete/{id}(id=*{id})}" method="post"
+                                                  class="d-inline">
+                                                <button type="submit" class="btn btn-danger btn-sm">
+                                                    Elimina
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</main>
+
+</body>
+
+</html>

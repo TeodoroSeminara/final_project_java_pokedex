@@ -1,0 +1,48 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:replace="~{fragments/head_link :: headTags}"></th:block>
+    <title th:if="${edit}">Modifica Tipo [[${typePokemon.type}]]</title>
+    <title th:unless="${edit}">Crea nuovo Tipo</title>
+</head>
+<body>
+<header>
+    <th:block th:replace="~{fragments/navbar :: navbar(false)}"></th:block>
+</header>
+
+<main class="d-flex">
+    <th:block th:replace="~{fragments/sidebar :: sidebar(false)}"></th:block>
+
+    <div class="col-9 col-md-9 col-lg-10 d-flex justify-content-center align-items-start p-4">
+        <div class="card pokemon-form-card type-form w-50" >
+            <div class="card-header">
+                <h5 class=" mb-0">Gestione Tipi</h5>
+            </div>
+            <div class="card-body">
+                <form th:action="${edit} ? @{/type/edit/{id}(id=${typePokemon.id})} : @{/type/create}"
+                      th:object="${typePokemon}"
+                      method="post">
+                    <div class="mt-3">
+                        <label for="name" class="form-label">Tipo</label>
+                        <input type="text" class="form-control" id="name" th:field="*{type}" th:errorClass="is-invalid">
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('type')}">
+                            <ul>
+                                <li th:each="error : ${#fields.errors('type')}" th:text="${error}"/>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 d-flex text-end flex-wrap gap-2">
+                        <input th:if="${edit}" type="submit" class="btn btn-primary" value="Salva modifiche">
+                        <input th:unless="${edit}" type="submit" class="btn btn-primary" value="Crea">
+                        <input type="reset" class="btn btn-warning" value="Resetta">
+                        <a th:href="@{/type}" class="btn btn-secondary">Torna alla lista tipi</a>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>
